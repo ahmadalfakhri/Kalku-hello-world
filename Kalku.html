@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    body {
+      background: #f0f0f0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .kalkulator {
+      background: #222;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      padding: 20px;
+      width: 280px;
+    }
+
+    .layar {
+      background: #000;
+      color: #0f0;
+      font-size: 2em;
+      text-align: right;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      height: 50px;
+      overflow: hidden;
+    }
+
+    .tombol {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      font-size: 1.2em;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #444;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #666;
+    }
+
+    .operator {
+      background: #ff9500;
+    }
+
+    .operator:hover {
+      background: #e68a00;
+    }
+
+    .clear {
+      background: #ff3b30;
+    }
+
+    .clear:hover {
+      background: #e02b20;
+    }
+
+    .equal {
+      background: #34c759;
+      grid-column: span 2;
+    }
+
+    .equal:hover {
+      background: #28a745;
+    }
+  </style>
+</head>
+<body>
+  <div class="kalkulator">
+    <div id="layar" class="layar">0</div>
+    <div class="tombol">
+      <button class="clear" onclick="hapus()">C</button>
+      <button onclick="hapusSatu()">⌫</button>
+      <button class="operator" onclick="masukkan('/')">÷</button>
+      <button class="operator" onclick="masukkan('×')">×</button>
+
+      <button onclick="masukkan('7')">7</button>
+      <button onclick="masukkan('8')">8</button>
+      <button onclick="masukkan('9')">9</button>
+      <button class="operator" onclick="masukkan('-')">−</button>
+
+      <button onclick="masukkan('4')">4</button>
+      <button onclick="masukkan('5')">5</button>
+      <button onclick="masukkan('6')">6</button>
+      <button class="operator" onclick="masukkan('+')">+</button>
+
+      <button onclick="masukkan('1')">1</button>
+      <button onclick="masukkan('2')">2</button>
+      <button onclick="masukkan('3')">3</button>
+      <button class="equal" onclick="hitung()">=</button>
+
+      <button onclick="masukkan('0')">0</button>
+      <button onclick="masukkan('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    let layar = document.getElementById("layar");
+    let ekspresi = "";
+
+    function masukkan(angka) {
+      if (layar.innerText === "0" && angka !== ".") {
+        ekspresi = angka;
+      } else {
+        ekspresi += angka;
+      }
+      layar.innerText = ekspresi;
+    }
+
+    function hapus() {
+      ekspresi = "";
+      layar.innerText = "0";
+    }
+
+    function hapusSatu() {
+      ekspresi = ekspresi.slice(0, -1);
+      layar.innerText = ekspresi || "0";
+    }
+
+    function hitung() {
+      try {
+        let hasil = eval(ekspresi);
+        layar.innerText = hasil;
+        ekspresi = hasil.toString();
+      } catch {
+        layar.innerText = "Hello World";
+        ekspresi = "";
+      }
+    }
+  </script>
+</body>
+</html>
